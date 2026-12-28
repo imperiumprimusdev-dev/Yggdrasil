@@ -30,19 +30,22 @@ Abra **Vista**, no canto de baixo, ou use o atalho. O Yggdrasil lembra a última
 | Alt+3 | **Blocos** | Uma vila de cubos em 3D, com uma casa por projeto |
 | Alt+4 | **Formigueiro** | Um corte da terra em 2D, com uma câmara por projeto |
 | Alt+5 | **Linhas** | Um mapa em 2D. Cada projeto é uma linha e cada agente, uma estação |
+| Alt+6 | **Jarvis** | Uma rede de luzes em 3D, em fundo preto. Todos os agentes se ligam a todos |
 
 Os estados aparecem assim:
 
-| Estado | Neurônios | Blocos | Formigueiro | Linhas |
-|---|---|---|---|---|
-| Trabalhando | O neurônio pulsa | Bate o martelo no seu posto | Leva folhas e sementes do depósito para a câmara | Estação cheia |
-| Conversando | Um impulso corre entre os dois | Os dois ficam frente a frente | Os dois se encontram na câmara | Um trem vai e volta entre os dois |
-| Em reunião | Tamanho e cor de quem está ativo | Em volta da mesa | Na câmara de reuniões | Um ramal até a estação central |
-| Precisa de você | Maior e em ocre | Braço erguido e aviso em ocre | Bandeira ocre | Placa ocre |
-| Livre | Menor e mais claro | Na praça | Na superfície | Só o contorno |
-| Dormindo | Pequeno e apagado | Na cama | Enrolada em um canto da câmara | Pequena e apagada |
+| Estado | Neurônios | Blocos | Formigueiro | Linhas | Jarvis |
+|---|---|---|---|---|---|
+| Trabalhando | O neurônio pulsa | Bate o martelo no seu posto | Leva folhas e sementes do depósito para a câmara | Estação cheia | Brilha mais, com um aro girando |
+| Conversando | Um impulso corre entre os dois | Os dois ficam frente a frente | Os dois se encontram na câmara | Um trem vai e volta entre os dois | Um clarão corre no arco entre os dois |
+| Em reunião | Tamanho e cor de quem está ativo | Em volta da mesa | Na câmara de reuniões | Um ramal até a estação central | Brilha, com um aro girando |
+| Precisa de você | Maior e em ocre | Braço erguido e aviso em ocre | Bandeira ocre | Placa ocre | Maior, em ocre, com um aro pulsando |
+| Livre | Menor e mais claro | Na praça | Na superfície | Só o contorno | Menor e mais fraco |
+| Dormindo | Pequeno e apagado | Na cama | Enrolada em um canto da câmara | Pequena e apagada | Pequeno e apagado |
 
-Em todas elas, a roda aproxima, o clique abre o agente e passar o mouse mostra o nome e o estado. Arrastar move a vista. Em Neurônios, arrastar gira. Em Blocos, o botão direito gira. **Ver tudo**, no menu **Vista**, enquadra todos.
+Em todas elas, a roda aproxima, o clique abre o agente e passar o mouse mostra o nome e o estado. Arrastar move a vista. Em Neurônios e Jarvis, arrastar gira. Em Blocos, o botão direito gira. **Ver tudo**, no menu **Vista**, enquadra todos.
+
+Na Jarvis, o menu **Vista** também troca a cor das luzes, que é azul no começo, e coloca uma [foto de fundo](#foto-de-fundo). **Uma por projeto** dá uma cor a cada projeto. O núcleo, os aros e o giro lento são enfeite; o núcleo só fica mais claro quando há mais gente trabalhando.
 
 Só a vista aberta é desenhada. A ilha para enquanto você usa outra.
 
@@ -169,12 +172,21 @@ Aperte F ou escolha **Tirar foto** no menu **Vista**. Os painéis e os nomes som
 
 ## Imagem própria
 
-Cada agente e cada projeto pode ter uma imagem sua. Ela aparece nas listas, nas cinco vistas e na Oficina.
+Cada agente e cada projeto pode ter uma imagem sua. Ela aparece nas listas, nas seis vistas e na Oficina.
 
 - **No Mundo:** abra o agente e escolha **Perfil**. Ali ficam a imagem dele e a do projeto.
 - **Na Oficina:** use **Escolher imagem** no menu do agente ou do projeto.
 
 São aceitos PNG, JPEG e WebP de até 40 MB. O Yggdrasil corta a imagem no centro e guarda uma cópia de 256 x 256 pixels na [pasta de dados](configuracao.md#pasta-de-dados). O arquivo original não é alterado. Sem imagem, o projeto aparece com a sua trama, um desenho de duas cores.
+
+## Foto de fundo
+
+A Oficina e a vista Jarvis aceitam uma foto sua no fundo.
+
+- **Na Oficina:** abra **Ajustes**, **Aparência** e escolha **Foto de fundo da Oficina**.
+- **Na Jarvis:** abra o menu **Vista** e escolha **Foto de fundo**.
+
+**Esmaecer a foto** mistura a foto com a cor da tela, para os textos continuarem fáceis de ler. São aceitos PNG, JPEG e WebP de até 40 MB. O Yggdrasil guarda uma cópia com até 2560 pixels no maior lado, e o arquivo original não é alterado.
 
 ## Aparência
 

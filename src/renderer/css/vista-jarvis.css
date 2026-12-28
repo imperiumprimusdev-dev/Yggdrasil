@@ -1,0 +1,11 @@
+/* Vista "jarvis". Prefixo: vt-jarvis. Fundo sempre preto, em qualquer tema, ou a foto da pessoa. --cor vem da cor escolhida. */
+.vt-jarvis { position: absolute; inset: 0; overflow: hidden; background: #000; color: #E9F2F6; --cor: #35C8FF; --e: var(--etiquetas, 1); }
+.vt-jarvis .fundo { --fundo-veu: #000; } .vt-jarvis.com-foto canvas { mix-blend-mode: screen; }
+.vt-jarvis canvas { position: absolute; inset: 0; display: block; touch-action: none; cursor: grab; } .vt-jarvis canvas.aponta { cursor: pointer; } .vt-jarvis canvas.pegando { cursor: grabbing; }
+.vt-jarvis-nomes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; } .vt-jarvis-nomes > * { position: absolute; left: 0; top: 0; width: max-content; }
+.vt-jarvis-projeto { color: var(--c); font-size: calc(14px * var(--e)); font-weight: 600; line-height: 1.3; text-shadow: 0 0 4px #000, 0 0 10px #000, 0 0 2px #000; }
+.vt-jarvis-nome { display: grid; gap: 1px; max-width: calc(300px * var(--e)); padding: 6px 11px; border: 1px solid color-mix(in srgb, var(--cor) 60%, #000); border-radius: 3px; background: rgba(4, 9, 13, .92); font-size: calc(14px * var(--e)); line-height: 1.35; }
+.vt-jarvis-nome b { font-weight: 700; color: #F2FBFF; } .vt-jarvis-nome span { color: color-mix(in srgb, var(--cor) 60%, #FFF); overflow-wrap: anywhere; } .vt-jarvis-nome small { color: #9DB8C4; font-size: calc(13px * var(--e)); } .vt-jarvis-nome img { width: 28px; height: 28px; border-radius: 3px; object-fit: cover; }
+.vt-jarvis-nome.escolhido { border-color: #E9F2F6; } .vt-jarvis-nome.precisa { border-color: #FFB02E; } .vt-jarvis-nome.precisa span { color: #FFC766; }
+.vt-jarvis-placar { position: absolute; left: 24px; bottom: 22px; pointer-events: none; font-size: calc(15px * var(--e)); line-height: 1.55; color: #B3C6CF; text-shadow: 0 0 4px #000, 0 0 10px #000; } .vt-jarvis-placar b { color: #E9F2F6; font-weight: 700; font-variant-numeric: tabular-nums; } .vt-jarvis-placar .precisa, .vt-jarvis-placar .precisa b { color: #FFB02E; }
+.vt-jarvis-aviso { margin: 40px; }

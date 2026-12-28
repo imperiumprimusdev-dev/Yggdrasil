@@ -1,5 +1,5 @@
 /**
- * Imagens próprias de agentes e projetos, em <DATA_DIR>/imagens: um arquivo por dono, `<tipo>-<id>.<extensão>`.
+ * Imagens próprias de agentes e projetos, e fotos de fundo, em <DATA_DIR>/imagens: um arquivo por dono, `<tipo>-<id>.<extensão>`.
  * O formato é conferido pelos primeiros bytes, nunca pelo nome enviado. SVG não entra porque pode levar script.
  */
 import crypto from "node:crypto";
@@ -11,14 +11,19 @@ import { DATA_DIR } from "../core/paths";
 import { writeFileAtomic, type Doc, type WorkspaceStore } from "./workspaces";
 
 export const IMAGENS_DIR = path.join(DATA_DIR, "imagens");
-export const MAX_IMAGEM = 512 * 1024;
-const TIPOS = ["agente", "projeto"] as const;
+export const MAX_IMAGEM = 512 * 1024, MAX_FUNDO = 3 * 1024 * 1024;
+/** Telas que aceitam foto de fundo. O tipo "fundo" só existe para elas. */
+export const FUNDOS: readonly string[] = ["tela-oficina", "vista-jarvis"];
+const TIPOS = ["agente", "projeto", "fundo"] as const;
 export type TipoImagem = (typeof TIPOS)[number];
 type Ext = "png" | "jpg" | "webp";
 const MIME: Record<Ext, string> = { png: "image/png", jpg: "image/jpeg", webp: "image/webp" };
-const ARQUIVO = /^(agente|projeto)-([A-Za-z0-9-]{8,64})\.(png|jpg|webp)$/;
+const ARQUIVO = /^(agente|projeto|fundo)-([A-Za-z0-9-]{8,64})\.(png|jpg|webp)$/;
 
 export interface Imagem { tipo: TipoImagem; id: string; versao: string }
+
+/** Tamanho máximo de uma imagem desse tipo, em bytes. */
+export const maximoDe = (tipo: string): number => (tipo === "fundo" ? MAX_FUNDO : MAX_IMAGEM);
 
 export function formatoDe(b: Buffer): Ext | null {
   if (b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "png";
@@ -52,12 +57,12 @@ export class Imagens {
     this.itens.set(`${tipo}-${id}`, { tipo, id, ext, versao });
     return { tipo, id, versao };
   }
-  private existe(tipo: TipoImagem, id: string): boolean { return tipo === "projeto" ? this.store.docs.has(id) : !!this.store.findTerminal(id); }
+  private existe(tipo: TipoImagem, id: string): boolean { return tipo === "fundo" ? FUNDOS.includes(id) : tipo === "projeto" ? this.store.docs.has(id) : !!this.store.findTerminal(id); }
   /** Tipo e id válidos, de alguém que existe: só isso entra no nome do arquivo. */
   private dono(tipo: string, id: string): TipoImagem {
-    if (!(TIPOS as readonly string[]).includes(tipo)) throw new BadRequest("Tipo inválido: use agente ou projeto.");
+    if (!(TIPOS as readonly string[]).includes(tipo)) throw new BadRequest("Tipo inválido: use agente, projeto ou fundo.");
     checkId(id);
-    if (!this.existe(tipo as TipoImagem, id)) throw new NotFound(tipo === "projeto" ? "Projeto não encontrado." : "Agente não encontrado.");
+    if (!this.existe(tipo as TipoImagem, id)) throw new NotFound(tipo === "fundo" ? "Essa tela não tem foto de fundo." : tipo === "projeto" ? "Projeto não encontrado." : "Agente não encontrado.");
     return tipo as TipoImagem;
   }
 
@@ -72,7 +77,7 @@ export class Imagens {
 
   guardar(tipo: string, id: string, dados: Buffer): Imagem {
     const t = this.dono(tipo, id);
-    if (dados.length > MAX_IMAGEM) throw new HttpError(413, "A imagem passa de 512 KB.");
+    if (dados.length > maximoDe(t)) throw new HttpError(413, t === "fundo" ? "A foto passa de 3 MB." : "A imagem passa de 512 KB.");
     const ext = formatoDe(dados);
     if (!ext) throw new BadRequest("Use uma imagem PNG, JPEG ou WebP.");
     fs.mkdirSync(this.dir, { recursive: true });

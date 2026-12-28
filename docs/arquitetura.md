@@ -51,7 +51,7 @@ Principais serviços:
 | `code.ts` | Arquivos, Git, frentes e pull requests |
 | `portal.ts` | Navegador dentro do canvas |
 | `items.ts` | Papéis, prompts, equipes salvas, rotinas e contas |
-| `imagens.ts` | Imagens próprias de agentes e projetos |
+| `imagens.ts` | Imagens próprias de agentes e projetos, e fotos de fundo |
 | `data.ts` | Backups, exportação e importação |
 | `importador.ts` | Traz projetos de outra pasta de dados compatível, que é só lida |
 | `usage.ts` | Uso das contas do Claude Code e do Codex |
@@ -60,11 +60,11 @@ Principais serviços:
 ## Interface
 
 - `js/views/mundo.js` é o Mundo. A ilha em 3D fica em `js/mundo/` e usa three.js.
-- `js/vistas/` tem as outras quatro vistas: Neurônios, Blocos, Formigueiro e Linhas. Cada uma é um arquivo, carregado só quando escolhido. O contrato está em [LEIA.md](../src/renderer/js/vistas/LEIA.md).
+- `js/vistas/` tem as outras cinco vistas: Neurônios, Blocos, Formigueiro, Linhas e Jarvis. Cada uma é um arquivo, carregado só quando escolhido. O contrato está em [LEIA.md](../src/renderer/js/vistas/LEIA.md).
 - `js/views/canvas.js` é a Oficina: terminais, notas, arquivos e navegadores. As peças ficam em `js/canvas/`.
 - `js/casca.js` é a barra do alto, igual nas duas telas.
 - `js/aparencia.js` guarda as preferências, e `js/paleta.js` calcula as cores a partir do fundo escolhido.
-- `js/trama.js` dá a cor e o desenho de cada projeto. `js/imagens.js` cuida das imagens próprias.
+- `js/trama.js` dá a cor e o desenho de cada projeto. `js/imagens.js` cuida das imagens próprias, e `js/fundo.js`, das fotos de fundo.
 - `css/tema.css` tem as cores, as letras e as peças comuns. Cada vista tem a própria folha, `css/vista-<nome>.css`.
 - `js/api.js` faz as chamadas ao servidor com o token da sessão.
 - `vendor/` guarda bibliotecas prontas. Veja [CREDITOS.md](../CREDITOS.md).
@@ -94,7 +94,7 @@ Os hooks valem só para os terminais abertos pelo Yggdrasil. As configurações 
 
 ## Mundo
 
-O Mundo mostra o que acontece nos terminais. As cinco vistas recebem os mesmos dados, a cada 1,2 segundo. Um agente trabalha quando há um turno aberto, conversa quando há um `ygg ask` em andamento e ganha moedas quando conclui um turno medido.
+O Mundo mostra o que acontece nos terminais. As seis vistas recebem os mesmos dados, a cada 1,2 segundo. Um agente trabalha quando há um turno aberto, conversa quando há um `ygg ask` em andamento e ganha moedas quando conclui um turno medido.
 
 O sono e o tempo livre dos agentes saem do relógio e de um sorteio fixo, sem IA. As compras espontâneas e as conversas na taverna também não usam IA. O Claude Code instalado, no modelo Haiku, só entra para detalhar a personalidade de um agente novo e para decidir uma compra quando você convida o agente para a loja. O limite inicial é de 30 usos por dia e pode ser mudado, junto com a vida própria, nos ajustes do Mundo.
 

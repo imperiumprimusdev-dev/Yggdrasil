@@ -74,6 +74,10 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.005em; }
 .meter { height: 8px; background: var(--bg-hover); overflow: hidden; } .meter span { display: block; height: 100%; background: var(--acao); } .meter.hot span { background: var(--chama); } .meter.crit span { background: var(--err); }
 .trama { width: calc(26px * var(--letra)); height: calc(26px * var(--letra)); border-radius: 3px; flex: none; display: block; }
 
+/* ---------- foto de fundo ---------- */
+.fundo { position: absolute; inset: 0; background: center / cover no-repeat; pointer-events: none; } .fundo::after { content: ""; position: absolute; inset: 0; background: var(--fundo-veu, var(--bg-sunk)); opacity: var(--veu, .5); }
+.fundo-controle { display: grid; gap: 10px; } .fundo-botoes { display: flex; flex-wrap: wrap; gap: 6px; } .fundo-controle label { display: grid; gap: 4px; } .fundo-controle label span { display: flex; justify-content: space-between; } .fundo-controle output { font-variant-numeric: tabular-nums; } .fundo-controle input { width: 100%; height: 24px; accent-color: var(--acao); cursor: pointer; }
+
 /* ---------- painel de aparência ---------- */
 .ap { display: grid; gap: 22px; } .ap-linha { display: grid; gap: 8px; } .ap-linha > span { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; } .ap-linha output { font-variant-numeric: tabular-nums; } .ap-linha small { color: var(--text-dim); font-size: calc(12.5px * var(--letra)); }
 .ap input[type=range] { width: 100%; accent-color: var(--acao); height: 24px; cursor: pointer; }

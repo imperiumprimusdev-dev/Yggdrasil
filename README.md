@@ -5,7 +5,7 @@ O Yggdrasil é um aplicativo para Windows que abre agentes de IA em terminais de
 Ele tem duas telas:
 
 - **Oficina:** um canvas com terminais, notas, arquivos e navegadores, separados por projeto.
-- **Mundo:** os mesmos agentes em cinco vistas, da ilha em 3D a um mapa de linhas.
+- **Mundo:** os mesmos agentes em seis vistas, da ilha em 3D a um mapa de linhas.
 
 ![A ilha em 3D, com um personagem para cada agente](docs/imagens/mundo.png)
 
@@ -23,7 +23,7 @@ Ele tem duas telas:
 |---|---|
 | ![Oficina, com terminais e notas](docs/imagens/oficina.png) Oficina | ![Agentes como neurônios](docs/imagens/neuronios.png) Neurônios |
 | ![Agentes em uma vila de cubos](docs/imagens/blocos.png) Blocos | ![Agentes em um formigueiro](docs/imagens/formigueiro.png) Formigueiro |
-| ![Agentes em um mapa de linhas](docs/imagens/linhas.png) Linhas | |
+| ![Agentes em um mapa de linhas](docs/imagens/linhas.png) Linhas | ![Agentes como uma rede de luzes](docs/imagens/jarvis.png) Jarvis |
 
 As imagens usam projetos e estados de exemplo.
 

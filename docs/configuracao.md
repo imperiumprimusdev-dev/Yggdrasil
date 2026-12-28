@@ -29,7 +29,7 @@ O padrão é `%LOCALAPPDATA%\Yggdrasil`. Para abri-la, use **Abrir pasta de dado
 |---|---|
 | `workspaces\` | Um arquivo JSON por projeto |
 | `items\` | Papéis, prompts, equipes salvas, rotinas e contas |
-| `imagens\` | Imagens próprias de agentes e projetos |
+| `imagens\` | Imagens próprias de agentes e projetos, e fotos de fundo |
 | `scrollback\` | Histórico dos terminais |
 | `mundo\` | Moedas, tarefas, conversas e reuniões do Mundo |
 | `agentes\` | Atalhos para as skills de cada agente |
@@ -43,9 +43,9 @@ O padrão é `%LOCALAPPDATA%\Yggdrasil`. Para abri-la, use **Abrir pasta de dado
 | `claude-hooks.json` | Hooks usados só nos terminais do Yggdrasil |
 | `window.json` | Tamanho e posição da janela |
 
-O aplicativo faz um backup automático por dia e guarda os 20 mais recentes. Os backups manuais não são apagados sozinhos. O zip inclui projetos, itens, imagens próprias e dados do Mundo. Ele não inclui histórico dos terminais, pastas das contas, frentes nem voz. Para criar ou restaurar um backup, abra **Ajustes** e **Dados e backups** na Oficina.
+O aplicativo faz um backup automático por dia e guarda os 20 mais recentes. Os backups manuais não são apagados sozinhos. O zip inclui projetos, itens, imagens próprias, fotos de fundo e dados do Mundo. Ele não inclui histórico dos terminais, pastas das contas, frentes nem voz. Para criar ou restaurar um backup, abra **Ajustes** e **Dados e backups** na Oficina.
 
-As preferências de aparência, a vista escolhida, a hora e o clima do cenário ficam no armazenamento da própria janela, fora dessa pasta.
+As preferências de aparência, a vista escolhida, a cor da vista Jarvis, a hora e o clima do cenário ficam no armazenamento da própria janela, fora dessa pasta.
 
 ## Variáveis que você pode definir
 

@@ -22,7 +22,7 @@ Aplicativo Electron para Windows que abre agentes de IA em terminais de verdade 
 | `src/main/services`, `src/main/routes` | Regras e rotas, em TypeScript |
 | `src/main/services/cli.ts` | Comandos `ygg`. O cliente é `src/cli/ygg.ts` |
 | `src/renderer/js/views/mundo.js` | Tela Mundo. Peças da ilha em `js/mundo/` |
-| `src/renderer/js/vistas` | As outras quatro vistas. O contrato está em `LEIA.md` |
+| `src/renderer/js/vistas` | As outras cinco vistas. O contrato está em `LEIA.md` |
 | `src/renderer/js/views/canvas.js` | Tela Oficina. Peças em `js/canvas/` |
 | `src/renderer/js/{casca,aparencia,paleta,trama,imagens}.js` | Barra, preferências, cores, tramas e imagens |
 | `src/renderer/css/tema.css` | Cores, letras e peças comuns |
@@ -31,7 +31,7 @@ Não edite à mão `out/`, `resources/cli/ygg.js` nem `src/renderer/vendor/`.
 
 ## Design
 
-- Forma e sombra simples. Sem neon, degradê, vidro, brilho ou desfoque. Sombra só no que flutua.
+- Forma e sombra simples. Sem neon, degradê, vidro, brilho ou desfoque. Sombra só no que flutua. A exceção é a vista Jarvis (`js/vistas/jarvis.js`).
 - Azul (`--acao`) é seleção e ação principal. Ocre (`--chama`) é "precisa de você", sempre como fundo. Vermelho (`--err`) é erro e exclusão.
 - Use as variáveis de `tema.css`, nunca uma cor fixa no lugar delas. A pessoa escolhe o fundo, então a tela precisa funcionar em claro e escuro.
 - A cor de um projeto vem de `tinta()` e o desenho, de `trama()`.

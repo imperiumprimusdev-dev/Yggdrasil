@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { BadRequest, HttpError, NotFound } from "../src/main/core/errors";
 import { CONFIRMATIONS, SESSION_TOKEN } from "../src/main/core/security";
 import * as data from "../src/main/services/data";
-import { formatoDe, Imagens, IMAGENS_DIR, MAX_IMAGEM } from "../src/main/services/imagens";
+import { formatoDe, FUNDOS, Imagens, IMAGENS_DIR, MAX_FUNDO, MAX_IMAGEM } from "../src/main/services/imagens";
 import { agentPresets, clearPresetsCache, WorkspaceStore } from "../src/main/services/workspaces";
 
 const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.from("png")]), JPG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2]);
@@ -56,6 +56,15 @@ it("restaura só imagem válida de quem existe e respeita a que já está lá", 
   expect(im.restaurar(m, true)).toBe(2); expect(im.ler("projeto", wid).mime).toBe("image/webp");
 });
 
+it("foto de fundo: só das telas conhecidas, com limite próprio, e não é apagada como órfã nem com o projeto", () => {
+  const { store, dir, wid, im } = casa(), [oficina, jarvis] = FUNDOS, grande = Buffer.concat([JPG, Buffer.alloc(MAX_IMAGEM)]);
+  expect(im.guardar("fundo", oficina, grande)).toMatchObject({ tipo: "fundo", id: oficina }); im.guardar("fundo", jarvis, WEBP);
+  expect(() => im.guardar("fundo", "outra-tela", PNG)).toThrow(NotFound); expect(() => im.guardar("fundo", wid, PNG)).toThrow(NotFound); expect(() => im.guardar("agente", oficina, PNG)).toThrow(NotFound); expect(() => im.guardar("fundo", jarvis, SVG)).toThrow(BadRequest);
+  expect(() => im.guardar("fundo", jarvis, Buffer.concat([PNG, Buffer.alloc(MAX_FUNDO)]))).toThrow(HttpError); expect(im.ler("fundo", jarvis).dados).toEqual(WEBP);
+  im.projetoExcluido(store.docs.get(wid)!); expect(im.limparOrfas()).toBe(0); expect(new Imagens(store, dir).listar()).toHaveLength(2);
+  expect(im.restaurar(new Map([[`fundo-${jarvis}.png`, PNG], ["fundo-outra-tela.png", PNG]]), true)).toBe(1); im.apagar("fundo", jarvis); expect(fs.readdirSync(dir)).toEqual([`fundo-${oficina}.jpg`]);
+});
+
 it("nenhum tipo de terminal traz nome particular", () => { clearPresetsCache(); for (const p of agentPresets()) expect(["claude", "codex", "gemini", "opencode", "powershell", "pwsh", "cmd", "wsl", "gitbash"]).toContain(p.id); });
 
 describe("rotas", () => {
@@ -77,6 +86,10 @@ describe("rotas", () => {
     const r = await enviar("agente", tid, WEBP), i = await r.json(); expect(r.status).toBe(200); expect(i).toMatchObject({ tipo: "agente", id: tid }); expect(await lista()).toEqual([i]);
     const l = await pedir("GET", `/api/ygg/imagens/agente/${tid}`); expect(l.headers.get("content-type")).toBe("image/webp"); expect(l.headers.get("x-content-type-options")).toBe("nosniff"); expect(Buffer.from(await l.arrayBuffer())).toEqual(WEBP);
     expect((await pedir("DELETE", `/api/ygg/imagens/agente/${tid}`)).status).toBe(200); expect(await lista()).toEqual([]); expect((await pedir("GET", `/api/ygg/imagens/agente/${tid}`)).status).toBe(404);
+  });
+  it("aceitam foto de fundo maior que uma imagem comum, até 3 MB", async () => {
+    const cheia = (n: number) => Buffer.concat([JPG, Buffer.alloc(n - JPG.length)]); expect((await enviar("fundo", "tela-oficina", cheia(MAX_FUNDO))).status).toBe(200); expect((await enviar("fundo", "tela-oficina", cheia(MAX_FUNDO + 3))).status).toBe(413);
+    expect((await enviar("fundo", "outra-tela", JPG)).status).toBe(404); expect((await pedir("DELETE", "/api/ygg/imagens/fundo/tela-oficina")).status).toBe(200); expect(await lista()).toEqual([]);
   });
   it("recusam SVG, corpo vazio, excesso, caminho no id e tipo desconhecido", async () => {
     expect((await enviar("agente", tid, SVG)).status).toBe(400); expect((await pedir("PUT", `/api/ygg/imagens/agente/${tid}`, {})).status).toBe(400); expect((await enviar("agente", tid, Buffer.concat([PNG, Buffer.alloc(MAX_IMAGEM)]))).status).toBe(413);

@@ -1,8 +1,9 @@
-// Imagem própria de cada agente e de cada projeto. O endereço é um blob: (serve em <img>, <image>, canvas e textura do three).
+// Imagem própria de cada agente e de cada projeto, e as fotos de fundo. O endereço é um blob: (serve em <img>, <image>, canvas e textura do three).
 import { api, authFetch } from "./api.js";
 import { h, toast, toastError } from "./ui.js";
 
 const LADO = 256, ACEITOS = ["image/png", "image/jpeg", "image/webp"], MAIOR = 40 * 1024 * 1024;
+const LADO_FUNDO = 2560, MAX_FUNDO = 3 * 1024 * 1024; // o servidor recusa fundo maior que isso
 const itens = new Map(), chave = (tipo, id) => `${tipo}/${id}`; // chave -> { versao, url }
 let vez = 0, andamento = null; // vez: conta as trocas feitas aqui, para uma lista pedida antes não desfazê-las
 
@@ -33,12 +34,18 @@ async function buscar() {
 /** Traz do servidor o que mudou. Chame na abertura e depois de restaurar um backup. */
 export function carregarImagens() { return (andamento ||= buscar().finally(() => { andamento = null; })); }
 
-/** Recorta no centro e reduz para 256 x 256. */
-async function preparar(arquivo) {
+/** Agente e projeto: recorta no centro e reduz para 256 x 256. Fundo: mantém o formato, com até 2560 pixels no maior lado. */
+async function preparar(tipo, arquivo) {
   if (!ACEITOS.includes(arquivo.type)) throw new Error("Escolha uma imagem PNG, JPEG ou WebP.");
   if (arquivo.size > MAIOR) throw new Error("Essa imagem é grande demais. Escolha uma de até 40 MB.");
   let bmp; try { bmp = await createImageBitmap(arquivo); } catch { throw new Error("Não consegui abrir essa imagem."); }
-  const c = document.createElement("canvas"), x = c.getContext("2d"), l = Math.min(bmp.width, bmp.height); c.width = c.height = LADO;
+  const c = document.createElement("canvas"), x = c.getContext("2d");
+  if (tipo === "fundo") {
+    const k = Math.min(1, LADO_FUNDO / Math.max(bmp.width, bmp.height)); c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k)); x.imageSmoothingQuality = "high"; x.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
+    for (const q of [0.86, 0.7, 0.5]) { const blob = await new Promise((ok) => c.toBlob(ok, "image/webp", q)); if (blob && blob.size <= MAX_FUNDO) return blob; }
+    throw new Error("Não consegui preparar essa imagem.");
+  }
+  const l = Math.min(bmp.width, bmp.height); c.width = c.height = LADO;
   x.imageSmoothingQuality = "high"; x.drawImage(bmp, (bmp.width - l) / 2, (bmp.height - l) / 2, l, l, 0, 0, LADO, LADO); bmp.close();
   const blob = await new Promise((ok) => c.toBlob(ok, "image/webp", 0.9)); if (!blob) throw new Error("Não consegui preparar essa imagem.");
   return blob;
@@ -47,7 +54,7 @@ const base64 = (blob) => new Promise((ok, falha) => { const r = new FileReader()
 
 /** Prepara e envia um arquivo já escolhido (também serve para arrastar e soltar). */
 export async function enviarImagem(tipo, id, arquivo) {
-  const blob = await preparar(arquivo), k = chave(tipo, id), { versao } = await api.put(`/api/ygg/imagens/${k}`, { dados: await base64(blob) });
+  const blob = await preparar(tipo, arquivo), k = chave(tipo, id), { versao } = await api.put(`/api/ygg/imagens/${k}`, { dados: await base64(blob) });
   vez++; por(k, { versao, url: URL.createObjectURL(blob) }); avisar();
 }
 /** Abre o seletor de arquivo. Resolve true se a imagem foi trocada. */

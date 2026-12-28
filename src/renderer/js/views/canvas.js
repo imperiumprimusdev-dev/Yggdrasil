@@ -6,6 +6,7 @@ import { h, clear, toast, toastError, openModal, confirmDialog, debounce } from 
 import { aparencia, painelAparencia } from "../aparencia.js";
 import { botaoBarra, naBarra } from "../casca.js";
 import { tinta, trama } from "../trama.js";
+import { camadaFundo, OFICINA } from "../fundo.js";
 import { carregarImagens, escolherImagem, imagemDe, quadro, tirarImagem } from "../imagens.js";
 import { ic } from "../canvas/icons.js";
 import { TermView } from "../canvas/term.js";
@@ -127,7 +128,8 @@ class Yggdrasil {
     this.selbar = h("div.yg-caixa.yg-selbar", { role: "toolbar", "aria-label": "Ações da seleção", hidden: true });
     this.zoomLabel = h("button", { type: "button", title: "Zoom, ver tudo e mapa", "aria-haspopup": "menu", onclick: () => this.zoomMenu() }, "100%");
     this.minimap = h("canvas.yg-minimap", { width: 240, height: 150, hidden: !LS.get("minimap", false), "aria-label": "Mapa do canvas" });
-    this.stage = h("section.yg-stage", this.viewport, this.emptyHint, h("div.yg-rodape", this.toolbar, this.selbar, h("div.yg-vista", this.minimap, h("div.yg-caixa.yg-zoom", this.zoomLabel))));
+    const foto = camadaFundo(OFICINA); this.disposers.push(foto.soltar);
+    this.stage = h("section.yg-stage", foto.el, this.viewport, this.emptyHint, h("div.yg-rodape", this.toolbar, this.selbar, h("div.yg-vista", this.minimap, h("div.yg-caixa.yg-zoom", this.zoomLabel))));
     this.root = h("div.yg", coluna, this.stage);
     clear(this.main, this.root);
     this.recolher(LS.get("coluna", innerWidth < 900), false);

@@ -1,6 +1,7 @@
 // Aparência escolhida pela pessoa: tamanho das letras, fonte, contraste, movimento e qualidade do 3D. Fica neste computador.
 import { btn, h, openModal } from "./ui.js";
 import { FUNDOS, paleta } from "./paleta.js";
+import { controleFundo, OFICINA } from "./fundo.js";
 
 const CHAVE = "yggdrasil.aparencia", BASE = 1.15;
 export const PADRAO = Object.freeze({ letra: 1, terminal: 1, etiquetas: 1, fundo: "#DDE1DC", fonte: "yggdrasil", contraste: "normal", movimento: "auto", qualidade: "auto" });
@@ -54,6 +55,7 @@ export function painelAparencia() {
     regua("terminal", "Letras dos terminais", "Vale para todos. Cada terminal ainda pode ter um tamanho próprio."),
     regua("etiquetas", "Nomes no mundo", "Etiquetas de agentes, salões e projetos."),
     cores(),
+    h("div.ap-linha", h("span", "Foto de fundo da Oficina"), controleFundo(OFICINA), h("small", "Fica atrás dos terminais e das notas. Esmaecer deixa os textos mais fáceis de ler.")),
     escolha("fonte", "Tipo de letra", [["yggdrasil", "Yggdrasil"], ["sistema", "Do Windows"], ["legivel", "Bem legível"]]),
     escolha("contraste", "Contraste", [["normal", "Normal"], ["alto", "Alto"]]),
     escolha("movimento", "Animações da tela", [["auto", "Como no Windows"], ["reduzido", "Reduzidas"]]),

@@ -14,6 +14,7 @@ export class Vista {
   focar(id) {}             // leve a câmera até o agente
   marcar(id) {}            // agente escolhido na lista, ou null
   tudo() {}                // enquadrar tudo
+  opcoes() {}              // opcional: elementos com as escolhas da vista, para o menu Vista
   fechar() {}              // solte laço, ouvintes e memória da placa de vídeo
 }
 ```
@@ -26,7 +27,7 @@ export class Vista {
 1. **Nada é encenado.** Movimento, luz ou mensagem que pareça trabalho só aparece quando `estado` diz isso. `conversando` liga dois agentes de verdade; `papo` é descanso e deve parecer descanso.
 2. **`precisa` é sempre ocre** (`--chama`) e se acha de longe.
 3. **Cores** de `trama.js` (`tinta(espaco.id, ids)`) para projetos e das variáveis de `tema.css` para o resto, lidas com `getComputedStyle` e relidas no evento `yggdrasil-aparencia`: a vista funciona no tema claro e no escuro.
-4. **Sem neon, degradê, vidro, brilho ou desfoque.** Forma e sombra simples.
+4. **Sem neon, degradê, vidro, brilho ou desfoque.** Forma e sombra simples. A exceção é a vista Jarvis, que é uma rede de luzes em fundo preto e tem as próprias cores.
 5. **Leve:** pare o laço com a janela oculta; desenhe a no máximo 30 quadros por segundo com tudo parado; com `semMovimento()` só redesenhe quando algo mudar.
 6. **Funciona de 1 a 80 agentes** e de 1 a 20 projetos.
 7. Arrastar move, roda aproxima, clicar num agente chama `op.escolher(id)`, passar o mouse mostra nome e estado. Nomes com `calc(Npx * var(--etiquetas))`.

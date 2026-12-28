@@ -14,7 +14,7 @@ import * as P from "../mundo/paineis.js";
 const MODOS = [["visao", "De cima", "1"], ["terceira", "Caminhar", "2"]], TRABALHA = ["trabalhando", "conversando", "reuniao"];
 const NAV = [["reunioes", "Reuniões"], ["voce", "Você"], ["historico", "Histórico"], ["ajustes", "Ajustes"]];
 /** Jeitos de ver os mesmos agentes. A ilha é a principal; as outras ficam em js/vistas e só são baixadas quando escolhidas. */
-const VISTAS = [["yggdrasil", "Yggdrasil", "ilha em 3D"], ["neuronios", "Neurônios", "rede em 3D"], ["blocos", "Blocos", "vila de cubos em 3D"], ["formigueiro", "Formigueiro", "túneis em 2D"], ["linhas", "Linhas", "mapa em 2D"]];
+const VISTAS = [["yggdrasil", "Yggdrasil", "ilha em 3D"], ["neuronios", "Neurônios", "rede em 3D"], ["blocos", "Blocos", "vila de cubos em 3D"], ["formigueiro", "Formigueiro", "túneis em 2D"], ["linhas", "Linhas", "mapa em 2D"], ["jarvis", "Jarvis", "rede de luzes em 3D"]];
 const HORAS = [["real", "Hora real"], ["amanhecer", "Amanhecer"], ["dia", "Dia"], ["entardecer", "Entardecer"], ["noite", "Noite"]], CLIMAS = [["limpo", "Limpo"], ["neve", "Neve"], ["nevoa", "Névoa"]];
 const guardado = (k, p) => { try { return JSON.parse(localStorage.getItem(`yggdrasil.${k}`)) ?? p; } catch { return p; } }, guardar = (k, v) => { try { localStorage.setItem(`yggdrasil.${k}`, JSON.stringify(v)); } catch { /* vale só agora */ } };
 
@@ -54,7 +54,7 @@ class Mundo {
     this.raiz = h("div.mu", this.col, h("div.mu-area", this.palco, this.caixa, this.novidades, this.dica, this.bCol, this.modos, this.compositor, this.canto, this.painel, this.barraFoto)); clear(this.main, this.raiz);
     // Depois de um clique num botão fora do painel, o teclado volta para o mundo (andar, E, Espaço).
     this.raiz.addEventListener("click", (e) => { if (e.detail && e.target.closest("button") && !e.target.closest(".mu-painel, .mu-menu, .mu-compor")) queueMicrotask(() => { if (!this.painel.contains(document.activeElement)) this.cena?.cv.focus({ preventScroll: true }); }); });
-    this.atalho = (e) => { const n = /^Digit([1-5])$/.exec(e.code)?.[1]; if (n && e.altKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); void this.verComo(VISTAS[n - 1][0]); } else if (e.key === "Escape" && !this.menuVista.hidden) this.abrirVista(false); else if (this.cena?.parada && !e.ctrlKey && !e.altKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !document.querySelector("dialog[open]")) { if (e.key === "Escape") this.fecharPainel(); if (e.key === "Enter" && e.target.tagName !== "BUTTON") { e.preventDefault(); this.escrever(); } } }; addEventListener("keydown", this.atalho); this.aoCaber = () => this.caber(); for (const e of ["resize", "yggdrasil-aparencia"]) addEventListener(e, this.aoCaber);
+    this.atalho = (e) => { const n = /^Digit([1-6])$/.exec(e.code)?.[1]; if (n && e.altKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); void this.verComo(VISTAS[n - 1][0]); } else if (e.key === "Escape" && !this.menuVista.hidden) this.abrirVista(false); else if (this.cena?.parada && !e.ctrlKey && !e.altKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !document.querySelector("dialog[open]")) { if (e.key === "Escape") this.fecharPainel(); if (e.key === "Enter" && e.target.tagName !== "BUTTON") { e.preventDefault(); this.escrever(); } } }; addEventListener("keydown", this.atalho); this.aoCaber = () => this.caber(); for (const e of ["resize", "yggdrasil-aparencia"]) addEventListener(e, this.aoCaber);
   }
   coluna(abre) { this.col.hidden = !abre; this.bCol.hidden = abre; guardar("agentes", abre); }
   /** Sem espaço para tudo, a lista dá lugar ao painel aberto. */
@@ -81,7 +81,7 @@ class Mundo {
   pintarVista() {
     const ilha = !this.cena.parada, a = this.cena.ambiente, grupo = (t, l, k) => h("div", h("b", t), h("div.ap-op", { role: "group", "aria-label": t }, l.map(([v, r]) => h("button", { type: "button", "aria-pressed": String(a[k] === v), onclick: () => { this.cena.setAmbiente({ [k]: v }); guardar("ceu", a); this.pintarVista(); } }, r))));
     clear(this.menuVista, h("div.mu-vistas", { role: "group", "aria-label": "Como ver os agentes" }, VISTAS.map(([k, n, t], i) => h("button", { type: "button", title: `Alt+${i + 1}`, "aria-pressed": String(k === (this.vista || "yggdrasil")), onclick: () => this.verComo(k) }, h("b", n), h("small", t)))),
-      ilha ? [grupo("Hora do cenário", HORAS, "hora"), grupo("Clima", CLIMAS, "clima")] : null,
+      ilha ? [grupo("Hora do cenário", HORAS, "hora"), grupo("Clima", CLIMAS, "clima")] : this.outra?.opcoes?.(),
       h("div.mu-acoes", btn("Ver tudo", { sm: true, onClick: () => { this.verTudo(); this.abrirVista(false); } }), ilha ? [btn("Meus olhos", { sm: true, title: "Andar em primeira pessoa (tecla 3)", onClick: () => { this.abrirVista(false); this.cena.setModo("primeira"); this.cena.cv.focus(); } }), btn(this.mapa.el.hidden ? "Mostrar mapa" : "Esconder mapa", { sm: true, title: "Tecla M", onClick: () => { this.alternarMapa(); this.pintarVista(); } }), btn("Tirar foto", { sm: true, title: "Tecla F", onClick: () => { this.abrirVista(false); this.fotografar(true); } })] : null));
   }
   // ---------------------------------------------------------------- lugares, céu, mapa e foto

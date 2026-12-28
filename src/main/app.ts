@@ -15,7 +15,7 @@ import { registerMundoRoutes } from "./routes/mundo";
 import { registerImagensRoutes } from "./routes/imagens";
 
 export const APP_NAME = "Yggdrasil";
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 
 /** Ações que exigem nonce de confirmação (emitido por /api/confirm). */
 const CONFIRM_ACTIONS = new Set(["yggdrasil_delete_workspace", "yggdrasil_floor", "yggdrasil_git", "yggdrasil_restore", "yggdrasil_skills"]);
